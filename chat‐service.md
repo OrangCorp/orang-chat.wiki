@@ -1,7 +1,7 @@
 # chat-service Documentation
 
-Generated on: Fri Mar 20 19:32:31 CET 2026
-[test](#messagetype)
+Generated on: Fri Mar 20 19:35:41 CET 2026
+
 - [Enums](#enums)
 ## Table of Contents
 
@@ -44,7 +44,7 @@ Package: `com.orang.chatservice.dto`
  | UUID|  | private |  |
  | String|  | private |  |
  | LocalDateTime|  | private |  |
- |[MessageType](chat-service#messagetype)|  | private |  |
+ |[MessageType](messagetype)|  | private |  |
 
 ### JwtService
 
@@ -77,7 +77,7 @@ Package: `com.orang.chatservice.config`
 
 | Field | Type | Modifiers | Description |
 |-------|------|-----------|-------------|
- |[JwtService](auth-service#jwtservice)|  | private final |  |
+ |[JwtService](jwtservice)|  | private final |  |
 
 #### Methods
 
@@ -158,4 +158,5 @@ Package: `com.orang.chatservice.dto`
 | `JOIN` |  | none | none |
 | `LEAVE` |  | none | none |
 | `TYPING` |  | none | none |
+
 
