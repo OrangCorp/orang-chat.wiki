@@ -1,6 +1,6 @@
 # chat-service Documentation
 
-Generated on: Wed Mar 18 18:45:16 CET 2026
+Generated on: Fri Mar 20 19:32:31 CET 2026
 
 - [Enums](#enums)
 ## Table of Contents
@@ -12,8 +12,9 @@ Generated on: Wed Mar 18 18:45:16 CET 2026
 
 ### ChatController
 
-*No endpoints documented*
-
+| Method | Path | Description | Parameters | Returns |
+|--------|------|-------------|------------|--------|
+| null | `/chat.send` | AAAAAAAAAAAAAAAAAAAAAAAA | "/chat.send" | void |
 
 ## Supporting Classes
 
@@ -35,7 +36,7 @@ Package: `com.orang.chatservice`
 
 Package: `com.orang.chatservice.dto`
 
-#### Fields
+## Fields
 
 | Field | Type | Modifiers | Description |
 |-------|------|-----------|-------------|
@@ -43,7 +44,7 @@ Package: `com.orang.chatservice.dto`
  | UUID|  | private |  |
  | String|  | private |  |
  | LocalDateTime|  | private |  |
- |[MessageType](chat-service#MessageType)|  | private |  |
+ |[MessageType](chat-service#messagetype)|  | private |  |
 
 ### JwtService
 
@@ -51,7 +52,7 @@ Package: `com.orang.chatservice.dto`
 
 Package: `com.orang.chatservice.service`
 
-#### Fields
+## Fields
 
 | Field | Type | Modifiers | Description |
 |-------|------|-----------|-------------|
@@ -72,11 +73,11 @@ Package: `com.orang.chatservice.service`
 
 Package: `com.orang.chatservice.config`
 
-#### Fields
+## Fields
 
 | Field | Type | Modifiers | Description |
 |-------|------|-----------|-------------|
- |[JwtService](auth-service#JwtService)|  | private final |  |
+ |[JwtService](auth-service#jwtservice)|  | private final |  |
 
 #### Methods
 
@@ -93,7 +94,7 @@ Package: `com.orang.chatservice.config`
 
 Package: `com.orang.chatservice.config`
 
-#### Fields
+## Fields
 
 | Field | Type | Modifiers | Description |
 |-------|------|-----------|-------------|
@@ -126,7 +127,7 @@ Package: `com.orang.chatservice.config`
 
 Package: `com.orang.chatservice.event`
 
-#### Fields
+## Fields
 
 | Field | Type | Modifiers | Description |
 |-------|------|-----------|-------------|
