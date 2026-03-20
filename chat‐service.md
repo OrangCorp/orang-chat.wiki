@@ -1,7 +1,7 @@
 # chat-service Documentation
 
 Generated on: Fri Mar 20 19:32:31 CET 2026
-
+[test](#messagetype)
 - [Enums](#enums)
 ## Table of Contents
 
