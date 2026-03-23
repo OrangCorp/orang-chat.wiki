@@ -1,8 +1,12 @@
-# Controllers Documentation
+# Endpoints Documentation
 
-Generated on: Sat Mar 21 17:19:25 CET 2026
+Generated on: Mon Mar 23 13:36:53 CET 2026
 
+## Table of Contents
 
+- [Endpoints](#endpoints)
+
+## Endpoints
 
 ### AuthController
 
@@ -10,8 +14,8 @@ Generated on: Sat Mar 21 17:19:25 CET 2026
 
 | Method | Path | Description | Parameters | Returns |
 |--------|------|-------------|------------|--------|
-| register | `/register` |  | "/register" | void |
-| login | `/login` |  | "/login" | void |
+| register | `/register` |  | none | ResponseEntity<AuthResponse> |
+| login | `/login` |  | none | ResponseEntity<AuthResponse> |
 
 ### GlobalExceptionHandler
 
@@ -20,9 +24,11 @@ Generated on: Sat Mar 21 17:19:25 CET 2026
 
 ### ChatController
 
+> Endpoints for the chat system
+
 | Method | Path | Description | Parameters | Returns |
 |--------|------|-------------|------------|--------|
-| processMessage | `/chat.send` | AAAAAAAAAAAAAAAAAAAAAAAA | "/chat.send" | void |
+| processMessage | `/chat.send` |  | [ChatMessage](#ChatMessage) message | void |
 
 ### ProfileController
 
@@ -30,11 +36,11 @@ Generated on: Sat Mar 21 17:19:25 CET 2026
 
 | Method | Path | Description | Parameters | Returns |
 |--------|------|-------------|------------|--------|
-| createProfile | `/{userId}/profile` |  | "/{userId}/profile" | void |
-| setOnlineStatus | `/{userId}/online` |  | "/{userId}/online" | void |
-| getProfile | `/{userId}/profile` |  | "/{userId}/profile" | void |
-| searchProfiles | `/search` |  | "/search" | void |
-| updateProfile | `/{userId}/profile` |  | "/{userId}/profile" | void |
+| createProfile | `/{userId}/profile` |  | UUID userId String displayName | ResponseEntity<ProfileResponse> |
+| setOnlineStatus | `/{userId}/online` |  | UUID userId = "true" | ResponseEntity<Void> |
+| getProfile | `/{userId}/profile` |  | UUID userId | ResponseEntity<ProfileResponse> |
+| searchProfiles | `/search` |  | String query | ResponseEntity<List<ProfileResponse>> |
+| updateProfile | `/{userId}/profile` |  | UUID userId [UpdateProfileRequest](#UpdateProfileRequest) profile | ResponseEntity<ProfileResponse> |
 
 ### ContactController
 
@@ -42,9 +48,9 @@ Generated on: Sat Mar 21 17:19:25 CET 2026
 
 | Method | Path | Description | Parameters | Returns |
 |--------|------|-------------|------------|--------|
-| addContact | `/{userId}/contacts/{contactUserId}` |  | "/{userId}/contacts/{contactUserId}" | void |
-| getContacts | `/{userId}/contacts` |  | "/{userId}/contacts" | void |
-| removeContact | `/{userId}/contacts/{contactUserId}` |  | "/{userId}/contacts/{contactUserId}" | void |
+| addContact | `/{userId}/contacts/{contactUserId}` |  | UUID userId UUID contactUserId | ResponseEntity<ContactResponse> |
+| getContacts | `/{userId}/contacts` |  | UUID userId | ResponseEntity<List<ContactResponse>> |
+| removeContact | `/{userId}/contacts/{contactUserId}` |  | UUID userId UUID contactUserId | ResponseEntity<Void> |
 
 ### MessageController
 
@@ -52,7 +58,7 @@ Generated on: Sat Mar 21 17:19:25 CET 2026
 
 | Method | Path | Description | Parameters | Returns |
 |--------|------|-------------|------------|--------|
-| getChatHistory | `/{conversationId}` |  | "/{conversationId}" | void |
+| getChatHistory | `/{conversationId}` |  | UUID conversationId String myUserId = "0" | ResponseEntity<Page<MessageResponse>> |
 
 ### ConversationController
 
@@ -60,6 +66,8 @@ Generated on: Sat Mar 21 17:19:25 CET 2026
 
 | Method | Path | Description | Parameters | Returns |
 |--------|------|-------------|------------|--------|
-| getOrCreateDirectChat | `/direct/{targetUserId}` |  | "/direct/{targetUserId}" | void |
-| getConversations | `/` |  | String userId | void |
+| getOrCreateDirectChat | `/direct/{targetUserId}` |  | String myUserId UUID targetUserId | ResponseEntity<ConversationResponse> |
+| createGroupChat | `/group` |  | String myUserId [CreateGroupRequest](#CreateGroupRequest) request | ResponseEntity<ConversationResponse> |
+| getConversations | `/` |  | String userId | ResponseEntity<List<ConversationResponse>> |
+
 
