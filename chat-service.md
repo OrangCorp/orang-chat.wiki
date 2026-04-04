@@ -8,6 +8,23 @@
 |------|-------|------|-------------|-----|--------|
  | [public, static] | main | void  | String[] args |  | 
 
+### MessageEventListener
+
+🏷️  @Slf4j @Component @RequiredArgsConstructor
+
+📋 FIELDS:
+|Modifiers | Type | Name | Annotations | Comments |
+|------|-------|------|-------------|-------------|
+  | private final | SimpMessagingTemplate | messagingTemplate |  |  | 
+
+🔧 METHODS:
+|Modifiers | Name| Return Type | Arguments| Annotations|Comments |
+|------|-------|------|-------------|-----|--------|
+ | [public] | handleMessageEdited | void  | [MessageEditedEvent](shared-library#messageeditedevent) event | @RabbitListener(bindings=@QueueBinding(value = @Queue(value = "message.edited.queue", durable = "true"), exchange = @Exchange(value = "chat.exchange", type = "topic"), key = "message.edited"))  | 
+ | [public] | handleMessageDeleted | void  | [MessageDeletedEvent](shared-library#messagedeletedevent) event | @RabbitListener(bindings=@QueueBinding(value = @Queue(value = "message.deleted.queue", durable = "true"), exchange = @Exchange(value = "chat.exchange", type = "topic"), key = "message.deleted"))  | 
+ | [public] | handleMessageReaction | void  | MessageReactionEvent event | @RabbitListener(bindings=@QueueBinding(value = @Queue(value = "message.reaction.queue", durable = "true"), exchange = @Exchange(value = "chat.exchange", type = "topic"), key = "message.reaction"))  | 
+ | [public] | handleMessagePin | void  | MessagePinnedEvent event | @RabbitListener(bindings=@QueueBinding(value = @Queue(value = "message.pin.queue", durable = "true"), exchange = @Exchange(value = "chat.exchange", type = "topic"), key = "message.pin"))  | 
+
 ### WebSocketEventListener
 
 🏷️  @Component @Slf4j @RequiredArgsConstructor

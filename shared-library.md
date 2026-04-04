@@ -141,6 +141,15 @@ OFFLINE
 |------|-------|------|-------------|-----|--------|
  | [private] | PaginationConstants |  |  |  | 
 
+🎨 ENUM: com.orang.shared.event.Action
+🏷️  @Data @SuperBuilder @NoArgsConstructor @AllArgsConstructor @EqualsAndHashCode(callSuper=true)
+--------------------------------------------------------------------------------
+
+📋 CONSTANTS:
+ 
+PINNED
+UNPINNED
+
 ### UserRegisteredEvent
 
 🏷️  @Data @NoArgsConstructor @AllArgsConstructor @Builder
@@ -151,6 +160,28 @@ OFFLINE
   | private | UUID | userId |  |  | 
   | private | String | displayName |  |  | 
   | private | LocalDateTime | timestamp | @Builder.Default  |  | 
+
+### MessageEvent
+
+🏷️  @Data @SuperBuilder @NoArgsConstructor @AllArgsConstructor
+
+📋 FIELDS:
+|Modifiers | Type | Name | Annotations | Comments |
+|------|-------|------|-------------|-------------|
+  | private | UUID | messageId |  |  | 
+  | private | UUID | conversationId |  |  | 
+  | private | UUID | triggeredBy |  |  | 
+  | private | LocalDateTime | timestamp |  |  | 
+
+### MessageEditedEvent
+
+🏷️  @Data @SuperBuilder @NoArgsConstructor @AllArgsConstructor @EqualsAndHashCode(callSuper=true)
+
+📋 FIELDS:
+|Modifiers | Type | Name | Annotations | Comments |
+|------|-------|------|-------------|-------------|
+  | private | String | newContent |  |  | 
+  | private | LocalDateTime | editedAt |  |  | 
 
 🎨 ENUM: com.orang.shared.event.EventType
 🏷️  @Data @Builder @NoArgsConstructor @AllArgsConstructor
@@ -180,6 +211,26 @@ ADMIN_DEMOTED
  
 RENAMED
 DELETED
+
+### MessageDeletedEvent
+
+🏷️  @Data @SuperBuilder @NoArgsConstructor @AllArgsConstructor @EqualsAndHashCode(callSuper=true)
+
+📋 FIELDS:
+|Modifiers | Type | Name | Annotations | Comments |
+|------|-------|------|-------------|-------------|
+  | private | UUID | deletedBy |  |  | 
+  | private | LocalDateTime | deletedAt |  |  | 
+
+🎨 ENUM: com.orang.shared.event.Action
+🏷️  @Data @SuperBuilder @NoArgsConstructor @AllArgsConstructor @EqualsAndHashCode(callSuper=true)
+--------------------------------------------------------------------------------
+
+📋 CONSTANTS:
+ 
+ADDED
+REMOVED
+CHANGED
 
 ### SharedLibraryApplication
 

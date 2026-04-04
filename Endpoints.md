@@ -35,6 +35,29 @@
  |   GET→ /api/messages/{conversationId} | getChatHistory | ResponseEntity<Page<[MessageResponse](message-service#messageresponse)>>  | @PathVariable UUID conversationId, @AuthenticationPrincipal String myUserId, @Valid [PageRequestDto](message-service#pagerequestdto) pageRequest |  | 
  |   GET→ /api/messages/{conversationId}/search | searchMessages | ResponseEntity<Page<[MessageSearchResponse](message-service#messagesearchresponse)>>  | @PathVariable UUID conversationId, @AuthenticationPrincipal String myUserId, @RequestParam("q") String query, @Valid [PageRequestDto](message-service#pagerequestdto) pageRequest |  | 
  |   GET→ /api/messages/{conversationId}/around/{messageId} | getMessagesAround | ResponseEntity<[MessagesAroundResponse](message-service#messagesaroundresponse)>  | @PathVariable UUID conversationId, @AuthenticationPrincipal String myUserId, @PathVariable UUID messageId, @RequestParam(defaultValue="50") int size |  | 
+ |   PUT→ /api/messages/{messageId} | editMessage | ResponseEntity<[MessageResponse](message-service#messageresponse)>  | @PathVariable UUID messageId, @Valid @RequestBody [EditMessageRequest](message-service#editmessagerequest) request, @AuthenticationPrincipal String myUserId |  | 
+ |   DELETE→ /api/messages/{messageId} | deleteMessage | ResponseEntity<Void>  | @PathVariable UUID messageId, @AuthenticationPrincipal String myUserId |  | 
+
+🎮 CONTROLLER: com.orang.messageservice.controller.PinnedMessageController [/api/conversations/{conversationId}/pins]
+🏷️  @Slf4j @RestController @RequestMapping("/api/conversations/{conversationId}/pins") @RequiredArgsConstructor
+
+ ###🔌 ENDPOINTS:
+|Function Name | Endpoint | Return | Arguments | Comment |
+|------|-------|------|-------------|-------------|
+ |   POST→ /api/conversations/{conversationId}/pins/{messageId} | pinMessage | ResponseEntity<Void>  | @PathVariable UUID conversationId, @PathVariable UUID messageId, @AuthenticationPrincipal String myUserId |  | 
+ |   DELETE→ /api/conversations/{conversationId}/pins/{messageId} | unpinMessage | ResponseEntity<Void>  | @PathVariable UUID conversationId, @PathVariable UUID messageId, @AuthenticationPrincipal String myUserId |  | 
+ |   GET→  | getPinnedMessages | ResponseEntity<[PinnedMessagesResponse](message-service#pinnedmessagesresponse)>  | @PathVariable UUID conversationId, @AuthenticationPrincipal String myUserId |  | 
+ |   GET→ /api/conversations/{conversationId}/pins/{messageId} | isPinned | ResponseEntity<Boolean>  | @PathVariable UUID conversationId, @PathVariable UUID messageId |  | 
+
+🎮 CONTROLLER: com.orang.messageservice.controller.ReadReceiptController [/api/conversations/{conversationId}/read]
+🏷️  @Slf4j @RestController @RequestMapping("/api/conversations/{conversationId}/read") @RequiredArgsConstructor
+
+ ###🔌 ENDPOINTS:
+|Function Name | Endpoint | Return | Arguments | Comment |
+|------|-------|------|-------------|-------------|
+ |   POST→ /api/conversations/{conversationId}/read/{messageId} | markAsRead | ResponseEntity<Void>  | @PathVariable UUID conversationId, @PathVariable UUID messageId, @AuthenticationPrincipal String myUserId |  | 
+ |   GET→ /api/conversations/{conversationId}/read/unread-count | getUnreadCount | ResponseEntity<Long>  | @PathVariable UUID conversationId, @AuthenticationPrincipal String myUserId |  | 
+ |   GET→  | getReadReceipt | ResponseEntity<[ReadReceiptResponse](message-service#readreceiptresponse)>  | @PathVariable UUID conversationId, @AuthenticationPrincipal String myUserId |  | 
 
 🎮 CONTROLLER: com.orang.messageservice.controller.ConversationController [/api/conversations]
 🏷️  @RestController @RequestMapping("/api/conversations") @RequiredArgsConstructor
@@ -52,6 +75,16 @@
  |   POST→ /api/conversations/{conversationId}/participants/{userId}/promote | promoteParticipant | ResponseEntity<ConversationResponse>  | @PathVariable UUID conversationId, @PathVariable UUID userId, @AuthenticationPrincipal String myUserId |  | 
  |   POST→ /api/conversations/{conversationId}/participants/{userId}/demote | demoteParticipant | ResponseEntity<ConversationResponse>  | @PathVariable UUID conversationId, @PathVariable UUID userId, @AuthenticationPrincipal String myUserId |  | 
  |   DELETE→ /api/conversations/{conversationId} | deleteConversation | ResponseEntity<Void>  | @PathVariable UUID conversationId, @AuthenticationPrincipal String myUserId |  | 
+
+🎮 CONTROLLER: com.orang.messageservice.controller.ReactionController [/api/messages/{messageId}/reactions]
+🏷️  @Slf4j @RestController @RequestMapping("/api/messages/{messageId}/reactions") @RequiredArgsConstructor
+
+ ###🔌 ENDPOINTS:
+|Function Name | Endpoint | Return | Arguments | Comment |
+|------|-------|------|-------------|-------------|
+ |   POST→ /api/messages/{messageId}/reactions/{reactionType} | toggleReaction | ResponseEntity<Map<ReactionType,Long>>  | @PathVariable UUID messageId, @PathVariable [ReactionType](message-service#reactiontype) reactionType, @AuthenticationPrincipal String myUserId |  | 
+ |   GET→  | getReactions | ResponseEntity<Map<ReactionType,Long>>  | @PathVariable UUID messageId |  | 
+ |   GET→ /api/messages/{messageId}/reactions/mine | getMyReaction | ResponseEntity<Optional<[ReactionType](message-service#reactiontype)>>  | @PathVariable UUID messageId, @AuthenticationPrincipal String myUserId |  | 
 
 🎮 CONTROLLER: com.orang.userservice.controller.ProfileController [/api/users]
 🏷️  @RestController @RequestMapping("/api/users") @RequiredArgsConstructor
