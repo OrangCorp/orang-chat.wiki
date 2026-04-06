@@ -1,5 +1,0 @@
-AAAAA
-BV
-FD
-FD
-A
