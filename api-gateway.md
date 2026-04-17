@@ -1,29 +1,32 @@
 
 ### ApiGatewayApplication
 
-🏷️  @SpringBootApplication
+Annotations :🏷️  @SpringBootApplication
+
 
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public, static] | main | void  | String[] args |  | 
+ | [public, static] | main | void  | String[] args | null | 
 
 ### RateLimitingConfig
 
-🏷️  @Configuration
+Annotations :🏷️  @Configuration
+
 
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public] | jwtUtils | [JwtUtils](shared-library#jwtutils)  | @Value("${jwt.secret}") String secretKey | @Bean  | 
- | [public] | ipKeyResolver | KeyResolver  |  | @Bean @Primary  | 
- | [public] | userKeyResolver | KeyResolver  | [JwtUtils](shared-library#jwtutils) jwtUtils | @Bean  | 
+ | [public] | jwtUtils | [JwtUtils](shared-library#jwtutils)  | @Value("${jwt.secret}") String secretKey | @Bean null | 
+ | [public] | ipKeyResolver | KeyResolver  |  | @Bean @Primary null | 
+ | [public] | userKeyResolver | KeyResolver  | [JwtUtils](shared-library#jwtutils) jwtUtils | @Bean null | 
 
 ### ApiGatewayApplicationTests
 
-🏷️  @SpringBootTest
+Annotations :🏷️  @SpringBootTest
+
 
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [] | contextLoads | void  |  | @Test  | 
+ | [] | contextLoads | void  |  | @Test null | 

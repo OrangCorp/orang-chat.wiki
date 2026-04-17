@@ -1,16 +1,18 @@
 
 ### ChatServiceApplication
 
-🏷️  @SpringBootApplication @ComponentScan(basePackages={ "com.orang.chatservice", "com.orang.shared.exception" })
+Annotations :🏷️  @SpringBootApplication @ComponentScan(basePackages={ "com.orang.chatservice", "com.orang.shared.exception" })
+
 
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public, static] | main | void  | String[] args |  | 
+ | [public, static] | main | void  | String[] args | null | 
 
 ### MessageEventListener
 
-🏷️  @Slf4j @Component @RequiredArgsConstructor
+Annotations :🏷️  @Slf4j @Component @RequiredArgsConstructor
+
 
 📋 FIELDS:
 |Modifiers | Type | Name | Annotations | Comments |
@@ -20,14 +22,15 @@
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public] | handleMessageEdited | void  | [MessageEditedEvent](shared-library#messageeditedevent) event | @RabbitListener(bindings=@QueueBinding(value = @Queue(value = "message.edited.queue", durable = "true"), exchange = @Exchange(value = "chat.exchange", type = "topic"), key = "message.edited"))  | 
- | [public] | handleMessageDeleted | void  | [MessageDeletedEvent](shared-library#messagedeletedevent) event | @RabbitListener(bindings=@QueueBinding(value = @Queue(value = "message.deleted.queue", durable = "true"), exchange = @Exchange(value = "chat.exchange", type = "topic"), key = "message.deleted"))  | 
- | [public] | handleMessageReaction | void  | MessageReactionEvent event | @RabbitListener(bindings=@QueueBinding(value = @Queue(value = "message.reaction.queue", durable = "true"), exchange = @Exchange(value = "chat.exchange", type = "topic"), key = "message.reaction"))  | 
- | [public] | handleMessagePin | void  | MessagePinnedEvent event | @RabbitListener(bindings=@QueueBinding(value = @Queue(value = "message.pin.queue", durable = "true"), exchange = @Exchange(value = "chat.exchange", type = "topic"), key = "message.pin"))  | 
+ | [public] | handleMessageEdited | void  | [MessageEditedEvent](shared-library#messageeditedevent) event | @RabbitListener(bindings=@QueueBinding(value = @Queue(value = "message.edited.queue", durable = "true"), exchange = @Exchange(value = "chat.exchange", type = "topic"), key = "message.edited")) null | 
+ | [public] | handleMessageDeleted | void  | [MessageDeletedEvent](shared-library#messagedeletedevent) event | @RabbitListener(bindings=@QueueBinding(value = @Queue(value = "message.deleted.queue", durable = "true"), exchange = @Exchange(value = "chat.exchange", type = "topic"), key = "message.deleted")) null | 
+ | [public] | handleMessageReaction | void  | MessageReactionEvent event | @RabbitListener(bindings=@QueueBinding(value = @Queue(value = "message.reaction.queue", durable = "true"), exchange = @Exchange(value = "chat.exchange", type = "topic"), key = "message.reaction")) null | 
+ | [public] | handleMessagePin | void  | MessagePinnedEvent event | @RabbitListener(bindings=@QueueBinding(value = @Queue(value = "message.pin.queue", durable = "true"), exchange = @Exchange(value = "chat.exchange", type = "topic"), key = "message.pin")) null | 
 
 ### WebSocketEventListener
 
-🏷️  @Component @Slf4j @RequiredArgsConstructor
+Annotations :🏷️  @Component @Slf4j @RequiredArgsConstructor
+
 
 📋 FIELDS:
 |Modifiers | Type | Name | Annotations | Comments |
@@ -37,12 +40,13 @@
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public] | handleWebSocketConnectListener | void  | SessionConnectedEvent event | @EventListener  | 
- | [public] | handleWebSocketDisconnectListener | void  | SessionDisconnectEvent event | @EventListener  | 
+ | [public] | handleWebSocketConnectListener | void  | SessionConnectedEvent event | @EventListener null | 
+ | [public] | handleWebSocketDisconnectListener | void  | SessionDisconnectEvent event | @EventListener null | 
 
 ### GroupEventListener
 
-🏷️  @Slf4j @Component @RequiredArgsConstructor
+Annotations :🏷️  @Slf4j @Component @RequiredArgsConstructor
+
 
 📋 FIELDS:
 |Modifiers | Type | Name | Annotations | Comments |
@@ -52,11 +56,27 @@
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public] | handleGroupEvent | void  | [GroupEvent](shared-library#groupevent) event | @RabbitListener(queues="chat.group.events")  | 
+ | [public] | handleGroupEvent | void  | [GroupEvent](shared-library#groupevent) event | @RabbitListener(queues="chat.group.events") null | 
+
+### ThumbnailReadyListener
+
+Annotations :🏷️  @Component @RequiredArgsConstructor @Slf4j
+
+
+📋 FIELDS:
+|Modifiers | Type | Name | Annotations | Comments |
+|------|-------|------|-------------|-------------|
+  | private final | SimpMessagingTemplate | messagingTemplate |  |  | 
+
+🔧 METHODS:
+|Modifiers | Name| Return Type | Arguments| Annotations|Comments |
+|------|-------|------|-------------|-----|--------|
+ | [public] | handleThumbnailReady | void  | [ThumbnailReadyEvent](shared-library#thumbnailreadyevent) event | @RabbitListener(bindings=@QueueBinding(value = @Queue(value = "attachment.thumbnail.ready.queue", durable = "true"), exchange = @Exchange(value = "chat.exchange", type = "topic"), key = "attachment.thumbnail.ready")) null | 
 
 ### JwtService
 
-🏷️  @Service
+Annotations :🏷️  @Service
+
 
 📋 FIELDS:
 |Modifiers | Type | Name | Annotations | Comments |
@@ -66,14 +86,15 @@
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public] | JwtService |  | @Value("${jwt.secret}") String secret |  | 
- | [public] | validateToken | Claims  | String token |  | 
- | [public] | extractUserId | UUID  | String token |  | 
- | [public] | isTokenValid | boolean  | String token |  | 
+ | [public] | JwtService |  | @Value("${jwt.secret}") String secret | null | 
+ | [public] | validateToken | Claims  | String token | null | 
+ | [public] | extractUserId | UUID  | String token | null | 
+ | [public] | isTokenValid | boolean  | String token | null | 
 
 ### PresenceService
 
-🏷️  @Service @Slf4j
+Annotations :🏷️  @Service @Slf4j
+
 
 📋 FIELDS:
 |Modifiers | Type | Name | Annotations | Comments |
@@ -84,35 +105,37 @@
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public] | PresenceService |  | RedisTemplate<String,String> redisTemplate |  | 
- | [public] | addSession | void  | String userId, String sessionId, Map<String,String> metadata |  | 
- | [public] | removeSession | void  | String userId, String sessionId |  | 
- | [public] | updateLastActivity | void  | String userId |  | 
- | [public] | refreshSession | void  | String userId, String sessionId |  | 
- | [public] | terminateSession | boolean  | String sessionId |  | 
- | [public] | getUserStatus | [UserStatus](shared-library#userstatus)  | String userId |  | 
- | [public] | isUserOnline | boolean  | String userId |  | 
- | [public] | getLastActivityTime | Long  | String userId |  | 
- | [public] | getActiveSessions | Set<String>  | String userId |  | 
- | [public] | getSessionCount | int  | String userId |  | 
- | [public] | getSessionMetadata | Map<Object,Object>  | String sessionId |  | 
- | [public] | getBatchUserStatus | Map<String,[UserStatus](shared-library#userstatus)>  | List<String> userIds |  | 
+ | [public] | PresenceService |  | RedisTemplate<String,String> redisTemplate | null | 
+ | [public] | addSession | void  | String userId, String sessionId, Map<String,String> metadata | null | 
+ | [public] | removeSession | void  | String userId, String sessionId | null | 
+ | [public] | updateLastActivity | void  | String userId | null | 
+ | [public] | refreshSession | void  | String userId, String sessionId | null | 
+ | [public] | terminateSession | boolean  | String sessionId | null | 
+ | [public] | getUserStatus | [UserStatus](shared-library#userstatus)  | String userId | null | 
+ | [public] | isUserOnline | boolean  | String userId | null | 
+ | [public] | getLastActivityTime | Long  | String userId | null | 
+ | [public] | getActiveSessions | Set<String>  | String userId | null | 
+ | [public] | getSessionCount | int  | String userId | null | 
+ | [public] | getSessionMetadata | Map<Object,Object>  | String sessionId | null | 
+ | [public] | getBatchUserStatus | Map<String,[UserStatus](shared-library#userstatus)>  | List<String> userIds | null | 
 
 ### RabbitMQConfig
 
-🏷️  @Configuration
+Annotations :🏷️  @Configuration
+
 
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public] | jsonMessageConverter | MessageConverter  |  | @Bean  | 
- | [public] | groupExchange | TopicExchange  |  | @Bean  | 
- | [public] | groupEventsQueue | Queue  |  | @Bean  | 
- | [public] | groupEventsBinding | Binding  | TopicExchange groupExchange, Queue groupEventsQueue | @Bean  | 
+ | [public] | jsonMessageConverter | MessageConverter  |  | @Bean null | 
+ | [public] | groupExchange | TopicExchange  |  | @Bean null | 
+ | [public] | groupEventsQueue | Queue  |  | @Bean null | 
+ | [public] | groupEventsBinding | Binding  | TopicExchange groupExchange, Queue groupEventsQueue | @Bean null | 
 
 ### WebSocketSecurityConfig
 
-🏷️  @Configuration @RequiredArgsConstructor @Order(Ordered.HIGHEST_PRECEDENCE + 99)
+Annotations :🏷️  @Configuration @RequiredArgsConstructor @Order(Ordered.HIGHEST_PRECEDENCE + 99)
+
 
 📋 FIELDS:
 |Modifiers | Type | Name | Annotations | Comments |
@@ -122,12 +145,13 @@
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public] | configureClientInboundChannel | void  | ChannelRegistration registration | @Override  | 
- | [public] | preSend | [Message](message-service#message)<?>  | @NonNull [Message](message-service#message)<?> message, @NonNull MessageChannel channel | @Override  | 
+ | [public] | configureClientInboundChannel | void  | ChannelRegistration registration | @Override null | 
+ | [public] | preSend | [Message](message-service#message)<?>  | @NonNull [Message](message-service#message)<?> message, @NonNull MessageChannel channel | @Override null | 
 
 ### WebSocketConfig
 
-🏷️  @Configuration @EnableWebSocketMessageBroker
+Annotations :🏷️  @Configuration @EnableWebSocketMessageBroker
+
 
 📋 FIELDS:
 |Modifiers | Type | Name | Annotations | Comments |
@@ -139,14 +163,15 @@
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public] | registerStompEndpoints | void  | StompEndpointRegistry registry | @Override  | 
- | [public] | configureMessageBroker | void  | MessageBrokerRegistry registry |  | 
+ | [public] | registerStompEndpoints | void  | StompEndpointRegistry registry | @Override null | 
+ | [public] | configureMessageBroker | void  | MessageBrokerRegistry registry | null | 
 
 ### SecurityConfig
 
-🏷️  @Configuration @EnableWebSecurity
+Annotations :🏷️  @Configuration @EnableWebSecurity
+
 
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public] | securityFilterChain | SecurityFilterChain  | HttpSecurity http | @Bean  | 
+ | [public] | securityFilterChain | SecurityFilterChain  | HttpSecurity http | @Bean null | 

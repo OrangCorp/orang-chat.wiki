@@ -1,9 +1,8 @@
 
-AAAAAAAAAAAAAAAAAAAAA
-
 ### ChatMessagePayload
 
-🏷️  @Data @Builder @NoArgsConstructor @AllArgsConstructor
+Annotations :🏷️  @Data @Builder @NoArgsConstructor @AllArgsConstructor
+
 
 📋 FIELDS:
 |Modifiers | Type | Name | Annotations | Comments |
@@ -13,6 +12,8 @@ AAAAAAAAAAAAAAAAAAAAA
   | private | UUID | conversationId |  |  | 
   | private | String | content |  |  | 
   | private | [MessageType](#messagetype) | type |  |  | 
+  | private | List<UUID> | attachmentIds |  |  | 
+  | private | UUID | replyToMessageId |  |  | 
   | private | LocalDateTime | timestamp | @Builder.Default  |  | 
 
 ### ErrorResponse
@@ -29,7 +30,8 @@ TYPING
 
 ### ApiResponse
 
-🏷️  @Data @Builder @NoArgsConstructor @AllArgsConstructor
+Annotations :🏷️  @Data @Builder @NoArgsConstructor @AllArgsConstructor
+
 
 📋 FIELDS:
 |Modifiers | Type | Name | Annotations | Comments |
@@ -42,9 +44,9 @@ TYPING
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public, static] | success | [ApiResponse](#apiresponse)<T>  | T data |  | 
- | [public, static] | success | [ApiResponse](#apiresponse)<T>  | String message, T data |  | 
- | [public, static] | error | [ApiResponse](#apiresponse)<T>  | String message |  | 
+ | [public, static] | success | [ApiResponse](#apiresponse)<T>  | T data | null | 
+ | [public, static] | success | [ApiResponse](#apiresponse)<T>  | String message, T data | null | 
+ | [public, static] | error | [ApiResponse](#apiresponse)<T>  | String message | null | 
 
 🎨 ENUM: com.orang.shared.presence.UserStatus
 --------------------------------------------------------------------------------
@@ -57,7 +59,8 @@ OFFLINE
 
 ### PresenceUtils
 
-🏷️  @RequiredArgsConstructor
+Annotations :🏷️  @RequiredArgsConstructor
+
 
 📋 FIELDS:
 |Modifiers | Type | Name | Annotations | Comments |
@@ -67,13 +70,13 @@ OFFLINE
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public] | getUserStatus | [UserStatus](#userstatus)  | String userId |  | 
- | [public] | isUserOnline | boolean  | String userId |  | 
- | [public] | getBatchUserStatus | Map<String,[UserStatus](#userstatus)>  | List<String> userIds |  | 
- | [public] | getLastActivityTime | Long  | String userId |  | 
- | [public] | getActiveSessions | Set<String>  | String userId |  | 
- | [public] | getSessionCount | int  | String userId |  | 
- | [public] | getSessionMetadata | Map<Object,Object>  | String sessionId |  | 
+ | [public] | getUserStatus | [UserStatus](#userstatus)  | String userId | null | 
+ | [public] | isUserOnline | boolean  | String userId | null | 
+ | [public] | getBatchUserStatus | Map<String,[UserStatus](#userstatus)>  | List<String> userIds | Can optimize this method by using Redis pipelines | 
+ | [public] | getLastActivityTime | Long  | String userId | null | 
+ | [public] | getActiveSessions | Set<String>  | String userId | null | 
+ | [public] | getSessionCount | int  | String userId | null | 
+ | [public] | getSessionMetadata | Map<Object,Object>  | String sessionId | null | 
 
 ### PresenceConstants
 
@@ -97,10 +100,10 @@ OFFLINE
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [private] | PresenceConstants |  |  |  | 
- | [public, static] | userSessionsKey | String  | String userId |  | 
- | [public, static] | userLastActivityKey | String  | String userId |  | 
- | [public, static] | sessionMetaKey | String  | String sessionId |  | 
+ | [private] | PresenceConstants |  |  | null | 
+ | [public, static] | userSessionsKey | String  | String userId | Helper methods for key generation | 
+ | [public, static] | userLastActivityKey | String  | String userId | null | 
+ | [public, static] | sessionMetaKey | String  | String sessionId | null | 
 
 ### RabbitMQConstants
 
@@ -125,7 +128,7 @@ OFFLINE
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [private] | RabbitMQConstants |  |  |  | 
+ | [private] | RabbitMQConstants |  |  | null | 
 
 ### PaginationConstants
 
@@ -141,7 +144,7 @@ OFFLINE
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [private] | PaginationConstants |  |  |  | 
+ | [private] | PaginationConstants |  |  | null | 
 
 🎨 ENUM: com.orang.shared.event.Action
 🏷️  @Data @SuperBuilder @NoArgsConstructor @AllArgsConstructor @EqualsAndHashCode(callSuper=true)
@@ -154,7 +157,8 @@ UNPINNED
 
 ### UserRegisteredEvent
 
-🏷️  @Data @NoArgsConstructor @AllArgsConstructor @Builder
+Annotations :🏷️  @Data @NoArgsConstructor @AllArgsConstructor @Builder
+
 
 📋 FIELDS:
 |Modifiers | Type | Name | Annotations | Comments |
@@ -165,7 +169,8 @@ UNPINNED
 
 ### MessageEvent
 
-🏷️  @Data @SuperBuilder @NoArgsConstructor @AllArgsConstructor
+Annotations :🏷️  @Data @SuperBuilder @NoArgsConstructor @AllArgsConstructor
+
 
 📋 FIELDS:
 |Modifiers | Type | Name | Annotations | Comments |
@@ -177,7 +182,8 @@ UNPINNED
 
 ### MessageEditedEvent
 
-🏷️  @Data @SuperBuilder @NoArgsConstructor @AllArgsConstructor @EqualsAndHashCode(callSuper=true)
+Annotations :🏷️  @Data @SuperBuilder @NoArgsConstructor @AllArgsConstructor @EqualsAndHashCode(callSuper=true)
+
 
 📋 FIELDS:
 |Modifiers | Type | Name | Annotations | Comments |
@@ -203,7 +209,20 @@ ADMIN_DEMOTED
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [] | getConversationId | UUID  |  |  | 
+ | [] | getConversationId | UUID  |  | null | 
+
+### ThumbnailReadyEvent
+
+Annotations :🏷️  @Data @Builder @NoArgsConstructor @AllArgsConstructor
+
+
+📋 FIELDS:
+|Modifiers | Type | Name | Annotations | Comments |
+|------|-------|------|-------------|-------------|
+  | private | UUID | attachmentId |  |  | 
+  | private | UUID | conversationId |  |  | 
+  | private | UUID | messageId |  |  | 
+  | private | String | thumbnailUrl |  |  | 
 
 🎨 ENUM: com.orang.shared.event.UpdateType
 🏷️  @Data @Builder @NoArgsConstructor @AllArgsConstructor
@@ -214,15 +233,39 @@ ADMIN_DEMOTED
 RENAMED
 DELETED
 
+### MessageSentEvent
+
+Annotations :🏷️  @Data @SuperBuilder @NoArgsConstructor @AllArgsConstructor @EqualsAndHashCode(callSuper=true)
+
+
+📋 FIELDS:
+|Modifiers | Type | Name | Annotations | Comments |
+|------|-------|------|-------------|-------------|
+  | private | String | content |  |  | 
+  | private | List<UUID> | attachmentIds |  |  | 
+  | private | Set<UUID> | participantIds |  |  | 
+
 ### MessageDeletedEvent
 
-🏷️  @Data @SuperBuilder @NoArgsConstructor @AllArgsConstructor @EqualsAndHashCode(callSuper=true)
+Annotations :🏷️  @Data @SuperBuilder @NoArgsConstructor @AllArgsConstructor @EqualsAndHashCode(callSuper=true)
+
 
 📋 FIELDS:
 |Modifiers | Type | Name | Annotations | Comments |
 |------|-------|------|-------------|-------------|
   | private | UUID | deletedBy |  |  | 
   | private | LocalDateTime | deletedAt |  |  | 
+
+### MentionEvent
+
+Annotations :🏷️  @Data @SuperBuilder @NoArgsConstructor @AllArgsConstructor @EqualsAndHashCode(callSuper=true)
+
+
+📋 FIELDS:
+|Modifiers | Type | Name | Annotations | Comments |
+|------|-------|------|-------------|-------------|
+  | private | UUID | mentionedUserId |  |  | 
+  | private | String | contentPreview |  |  | 
 
 🎨 ENUM: com.orang.shared.event.Action
 🏷️  @Data @SuperBuilder @NoArgsConstructor @AllArgsConstructor @EqualsAndHashCode(callSuper=true)
@@ -236,25 +279,36 @@ CHANGED
 
 ### SharedLibraryApplication
 
-🏷️  @SpringBootApplication
+Annotations :🏷️  @SpringBootApplication
+
 
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public, static] | main | void  | String[] args |  | 
+ | [public, static] | main | void  | String[] args | null | 
+
+### TooManyRequestsException
+
+
+🔧 METHODS:
+|Modifiers | Name| Return Type | Arguments| Annotations|Comments |
+|------|-------|------|-------------|-----|--------|
+ | [public] | TooManyRequestsException |  | String message | null | 
 
 ### ConflictException
 
-🏷️  @ResponseStatus(CONFLICT)
+Annotations :🏷️  @ResponseStatus(CONFLICT)
+
 
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public] | ConflictException |  | String message |  | 
+ | [public] | ConflictException |  | String message | null | 
 
 ### ErrorResponse
 
-🏷️  @Data @Builder @NoArgsConstructor @AllArgsConstructor
+Annotations :🏷️  @Data @Builder @NoArgsConstructor @AllArgsConstructor
+
 
 📋 FIELDS:
 |Modifiers | Type | Name | Annotations | Comments |
@@ -272,7 +326,7 @@ CHANGED
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public] | BadRequestException |  | String message |  | 
+ | [public] | BadRequestException |  | String message | null | 
 
 ### ResourceNotFoundException
 
@@ -280,7 +334,7 @@ CHANGED
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public] | ResourceNotFoundException |  | String message |  | 
+ | [public] | ResourceNotFoundException |  | String message | null | 
 
 ### ForbiddenException
 
@@ -288,11 +342,12 @@ CHANGED
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public] | ForbiddenException |  | String message |  | 
+ | [public] | ForbiddenException |  | String message | null | 
 
 ### BaseException
 
-🏷️  @Getter
+Annotations :🏷️  @Getter
+
 
 📋 FIELDS:
 |Modifiers | Type | Name | Annotations | Comments |
@@ -302,11 +357,12 @@ CHANGED
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public] | BaseException |  | String message, HttpStatus status |  | 
+ | [public] | BaseException |  | String message, HttpStatus status | null | 
 
 ### GlobalExceptionHandler
 
-🏷️  @RestControllerAdvice
+Annotations :🏷️  @RestControllerAdvice
+
 
 📋 FIELDS:
 |Modifiers | Type | Name | Annotations | Comments |
@@ -316,12 +372,12 @@ CHANGED
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public] | handleBaseException | ResponseEntity<[ErrorResponse](#errorresponse)>  | [BaseException](#baseexception) e, HttpServletRequest request | @ExceptionHandler(BaseException.class)  | 
- | [public] | handleValidationException | ResponseEntity<[ErrorResponse](#errorresponse)>  | MethodArgumentNotValidException e, HttpServletRequest request | @ExceptionHandler(MethodArgumentNotValidException.class)  | 
- | [public] | handleNoResourceFound | ResponseEntity<[ErrorResponse](#errorresponse)>  | NoResourceFoundException e, HttpServletRequest request | @ExceptionHandler(NoResourceFoundException.class)  | 
- | [public] | handleNoHandlerFound | ResponseEntity<[ErrorResponse](#errorresponse)>  | NoHandlerFoundException e, HttpServletRequest request | @ExceptionHandler(NoHandlerFoundException.class)  | 
- | [public] | handleMethodNotSupported | ResponseEntity<[ErrorResponse](#errorresponse)>  | HttpRequestMethodNotSupportedException e, HttpServletRequest request | @ExceptionHandler(HttpRequestMethodNotSupportedException.class)  | 
- | [public] | handleGenericException | ResponseEntity<[ErrorResponse](#errorresponse)>  | Exception e, HttpServletRequest request | @ExceptionHandler(Exception.class)  | 
+ | [public] | handleBaseException | ResponseEntity<[ErrorResponse](#errorresponse)>  | [BaseException](#baseexception) e, HttpServletRequest request | @ExceptionHandler(BaseException.class) null | 
+ | [public] | handleValidationException | ResponseEntity<[ErrorResponse](#errorresponse)>  | MethodArgumentNotValidException e, HttpServletRequest request | @ExceptionHandler(MethodArgumentNotValidException.class) null | 
+ | [public] | handleNoResourceFound | ResponseEntity<[ErrorResponse](#errorresponse)>  | NoResourceFoundException e, HttpServletRequest request | @ExceptionHandler(NoResourceFoundException.class) null | 
+ | [public] | handleNoHandlerFound | ResponseEntity<[ErrorResponse](#errorresponse)>  | NoHandlerFoundException e, HttpServletRequest request | @ExceptionHandler(NoHandlerFoundException.class) null | 
+ | [public] | handleMethodNotSupported | ResponseEntity<[ErrorResponse](#errorresponse)>  | HttpRequestMethodNotSupportedException e, HttpServletRequest request | @ExceptionHandler(HttpRequestMethodNotSupportedException.class) null | 
+ | [public] | handleGenericException | ResponseEntity<[ErrorResponse](#errorresponse)>  | Exception e, HttpServletRequest request | @ExceptionHandler(Exception.class) null | 
 
 ### UnauthorizedException
 
@@ -329,7 +385,7 @@ CHANGED
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public] | UnauthorizedException |  | String message |  | 
+ | [public] | UnauthorizedException |  | String message | null | 
 
 ### JwtUtils
 
@@ -342,19 +398,20 @@ CHANGED
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [public] | JwtUtils |  | String secretKey |  | 
- | [public] | extractClaims | Optional<Claims>  | String token |  | 
- | [public] | extractUserId | Optional<String>  | String token |  | 
- | [public] | extractEmail | Optional<String>  | String token |  | 
+ | [public] | JwtUtils |  | String secretKey | null | 
+ | [public] | extractClaims | Optional<Claims>  | String token | null | 
+ | [public] | extractUserId | Optional<String>  | String token | null | 
+ | [public] | extractEmail | Optional<String>  | String token | null | 
 
 ### SharedLibraryApplicationTests
 
-🏷️  @SpringBootTest
+Annotations :🏷️  @SpringBootTest
+
 
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [] | contextLoads | void  |  | @Test  | 
+ | [] | contextLoads | void  |  | @Test null | 
 
 ### JwtUtilsTest
 
@@ -368,11 +425,11 @@ CHANGED
 🔧 METHODS:
 |Modifiers | Name| Return Type | Arguments| Annotations|Comments |
 |------|-------|------|-------------|-----|--------|
- | [] | setUp | void  |  | @BeforeEach  | 
- | [] | extractUserId_WithValidToken_ReturnsUserId | void  |  | @Test @DisplayName("extractUserId returns user ID from valid token")  | 
- | [] | extractUserId_WithInvalidToken_ReturnsEmpty | void  |  | @Test @DisplayName("extractUserId returns empty for invalid token")  | 
- | [] | extractUserId_WithExpiredToken_ReturnsEmpty | void  |  | @Test @DisplayName("extractUserId returns empty for expired token")  | 
- | [] | extractUserId_WithWrongSignature_ReturnsEmpty | void  |  | @Test @DisplayName("extractUserId returns empty for token with wrong signature")  | 
- | [] | extractEmail_WithValidToken_ReturnsEmail | void  |  | @Test @DisplayName("extractEmail returns email from valid token")  | 
- | [private] | createExpiredToken | String  | UUID expectedUserId, String mail |  | 
- | [private] | createValidToken | String  | UUID userId, String email |  | 
+ | [] | setUp | void  |  | @BeforeEach null | 
+ | [] | extractUserId_WithValidToken_ReturnsUserId | void  |  | @Test @DisplayName("extractUserId returns user ID from valid token") null | 
+ | [] | extractUserId_WithInvalidToken_ReturnsEmpty | void  |  | @Test @DisplayName("extractUserId returns empty for invalid token") null | 
+ | [] | extractUserId_WithExpiredToken_ReturnsEmpty | void  |  | @Test @DisplayName("extractUserId returns empty for expired token") null | 
+ | [] | extractUserId_WithWrongSignature_ReturnsEmpty | void  |  | @Test @DisplayName("extractUserId returns empty for token with wrong signature") null | 
+ | [] | extractEmail_WithValidToken_ReturnsEmail | void  |  | @Test @DisplayName("extractEmail returns email from valid token") null | 
+ | [private] | createExpiredToken | String  | UUID expectedUserId, String mail | null | 
+ | [private] | createValidToken | String  | UUID userId, String email | null | 
